@@ -1,0 +1,611 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  spanish,
+  12pt,
+  letterpaper,
+]{article}
+\usepackage{xcolor}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{setspace}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage{graphicx}
+\usepackage{indentfirst}
+\usepackage{xcolor}
+\definecolor{azul}{HTML}{000000}
+\definecolor{gris}{HTML}{000000}
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{0.15\textheight}
+\titleformat*{\section}{\large\bfseries\color{azul}}
+\titleformat*{\subsection}{\normalsize\bfseries\color{azul}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gris}Revisión crítica — Ingresos y costo de vida}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\renewcommand{\maketitle}{}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Tabla de contenidos}
+\else
+  \newcommand\contentsname{Tabla de contenidos}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{Listado de Figuras}
+\else
+  \newcommand\listfigurename{Listado de Figuras}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{Listado de Tablas}
+\else
+  \newcommand\listtablename{Listado de Tablas}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figura}
+\else
+  \newcommand\figurename{Figura}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Tabla}
+\else
+  \newcommand\tablename{Tabla}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listado}
+\newcommand*\listoflistings{\listof{codelisting}{Listado de Listados}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Ingresos y costo de vida en América del Sur},
+  pdfauthor={Nicolás Outerbridge},
+  pdflang={es},
+  colorlinks=true,
+  linkcolor={azul},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={azul},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Ingresos y costo de vida en América del Sur}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Informe de revisión crítica}
+\author{Nicolás Outerbridge}
+\date{}
+\begin{document}
+\maketitle
+
+
+\setstretch{1.5}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \singlespacing
+  \centering
+  \vspace*{1.5cm}
+
+  \includegraphics[width=6cm]{images/logo-uchile.png}
+
+  \vspace{2.5cm}
+
+  {\small\color{gris}\MakeUppercase{Informe de revisión crítica}\par}
+  \vspace{0.8cm}
+
+  {\bfseries\huge\color{azul} Ingresos y costo de vida\\[0.2cm] en América del Sur\par}
+  \vspace{0.8cm}
+
+  {\large\itshape\color{gris} Comentarios a la presentación de avance de tesis\\ de Vicente Rojas Murúa\par}
+
+  \vspace{1.2cm}
+  {\color{azul}\rule{2.5cm}{1.5pt}}
+  \vspace{1.2cm}
+
+  {\bfseries Nicolás Outerbridge\par}
+  \vspace{0.3cm}
+  Seminario de investigación avanzada en desigualdad y ciudadanía\par
+  Docente: J. C. Castillo, Ph.D.\par
+  Facultad de Ciencias Sociales, Universidad de Chile\par
+
+  \vfill
+  Santiago de Chile, noviembre de 2026
+\end{titlepage}
+
+\section{Síntesis}\label{suxedntesis}
+
+Pregunta. El proyecto busca responder cómo se distribuye el poder
+adquisitivo en Chile, Brasil y Argentina durante el decenio 2015--2025.
+La presentación expone la primera fase, centrada en Chile, con una
+pregunta específica: ¿cuáles son los determinantes estructurales de los
+ingresos y qué sugieren las diferencias salariales sobre las brechas de
+poder adquisitivo?
+
+Argumento e hipótesis. El argumento de fondo es que la literatura suele
+analizar ingreso y gasto por separado, de modo que el poder adquisitivo
+real de los hogares queda desplazado. Para esta fase se plantean tres
+hipótesis sobre el salario de la ocupación principal: una brecha bruta
+entre hombres y mujeres (H1a), una brecha que persiste al controlar por
+capital humano y estructura del hogar (H1b) y retornos positivos y no
+lineales para la educación y la edad (H2).
+
+Datos y método. Se utilizan la CASEN 2024 (Ministerio de Desarrollo
+Social y Familia, 2026) para caracterizar a los hogares y sus ingresos,
+y la IX Encuesta de Presupuestos Familiares (EPF 2021--2022; Instituto
+Nacional de Estadísticas, 2024) para aproximar el costo de vida. El
+análisis incluye estadísticas descriptivas, que la presentación declara
+estimar con el diseño muestral de la encuesta; una prueba de diferencia
+de medias del salario según sexo; un modelo salarial de tipo minceriano
+sobre el logaritmo del salario; y un indicador que cruza ambas
+encuestas.
+
+Principales resultados. La diferencia de medias del salario entre
+hombres y mujeres es significativa (t = −19,5; p \textless{} 0,001). En
+el modelo multivariado, ser mujer se asocia con un coeficiente de −0,243
+sobre el logaritmo del salario; la edad muestra el perfil cóncavo
+esperado; y los retornos de la educación son significativos para los
+niveles técnico y universitario pero no para la media (en todos los
+casos respecto de la educación básica). Finalmente, se estima que un
+18,2 \% de los ocupados no cubriría con su salario la canasta básica
+alimentaria de su hogar.
+
+\section{Evaluación general}\label{evaluaciuxf3n-general}
+
+El principal aporte del trabajo es su intención de articular ingresos y
+costo de vida en un mismo análisis (en lugar de tratarlos por separado)
+y de situar el caso chileno en una perspectiva regional. El tema es
+relevante para las discusiones sobre desigualdad y ciudadanía, y el
+diseño da cuenta de un interés genuino del expositor por el problema.
+
+Entre las fortalezas destaca la ambición comparativa en tres niveles
+(nacional, internacional y longitudinal). Además, aunque la revisión de
+literatura es por ahora limitada, el trabajo da cuenta de un avance
+empírico destacable para lo temprano de la exposición: el expositor ya
+trabaja con microdatos; los análisis respetan el diseño muestral de la
+CASEN; y mantiene su trabajo en un repositorio público, reproducible y
+transparente.
+
+Las debilidades se concentran en tres puntos. Primero, el alcance
+resulta muy ambicioso para el contexto de un seminario o de una tesis de
+pregrado. Segundo, la medición del ingreso y del costo de vida no está
+suficientemente definida, lo que compromete el principal indicador
+presentado: la estimación de que un 18,2 \% de los ocupados no cubriría
+con su salario la canasta básica alimentaria de su hogar. Tercero, las
+hipótesis todavía no responden a la pregunta central ni se desprenden de
+un marco teórico sustantivo. Las tres son esperables en una etapa
+inicial y abordables si se acota el diseño.
+
+\section{Comentarios principales}\label{comentarios-principales}
+
+\subsection{Teoría, hipótesis y
+pregunta}\label{teoruxeda-hipuxf3tesis-y-pregunta}
+
+La revisión de literatura se apoya en trabajos sobre el valor de la
+fuerza de trabajo y la pobreza de tiempo (Durán y Kremerman, 2024;
+Barriga et al., 2025). Las hipótesis, en cambio, provienen de la teoría
+del capital humano y se trabajan principalmente con un modelo
+minceriano, como indica la propia presentación. La ecuación de Mincer
+explica el salario como el retorno de lo que cada persona invierte en
+educación y experiencia laboral y permite estimar cuánto aumenta el
+ingreso con un año adicional de estudios (Patrinos, 2016). Se trata de
+dos tradiciones distintas: la primera entiende el ingreso a partir de
+relaciones sociales y de la reproducción de los hogares; la segunda a
+partir de atributos individuales. Aun así, no son necesariamente
+excluyentes y podrían complementarse en la investigación. Lo que sí se
+mantiene es que, por lo pronto, ninguna de las hipótesis se refiere a la
+relación entre ingresos y costo de vida, que es lo que se plantea como
+el aporte distintivo de la propuesta.
+
+Sugerencia: formular al menos una hipótesis sobre la capacidad de los
+hogares para cubrir el costo de vida (por ejemplo, según la composición
+del hogar, el sexo de la jefatura o la posición de clase) y justificarla
+explícitamente desde la literatura revisada.
+
+\subsection{Diseño}\label{diseuxf1o}
+
+El proyecto combina tres ejes comparativos (entre grupos, entre países y
+en el tiempo), cada uno de los cuales podría sostener una tesis por sí
+solo. La comparación internacional exige además armonizar al menos
+cuatro encuestas (CASEN, EPF, PNAD Contínua y EPH) que difieren en su
+diseño muestral, población objetivo, cobertura geográfica y período de
+referencia y que no fueron concebidas para la comparación entre países.
+La presentación menciona entre los objetivos de las fases siguientes la
+necesidad de «homologar» los datos de Brasil y Argentina, pero no
+explica cómo se haría ni dimensiona el trabajo que implica.
+
+Sugerencia: definir el caso chileno como núcleo de la tesis y dejar la
+comparación regional como proyección. Si se mantiene la comparación,
+evaluar bases ya armonizadas como SEDLAC (CEDLAS, 2025) y procurar
+mantener un documento metodológico al respecto.
+
+\subsection{Medición del ingreso}\label{mediciuxf3n-del-ingreso}
+
+El ingreso admite muchas especificaciones: según la unidad (individual,
+del hogar, per cápita o equivalente); según la fuente (trabajo,
+autónomo, monetario o total); según el tratamiento (bruto o líquido, con
+o sin imputación); y según el valor (nominal o real). En la presentación
+conviven el salario de la ocupación principal (\texttt{y1}) y el ingreso
+total corregido del hogar (\texttt{ytotcorh}), pero no se establecen
+criterios ni distinciones entre ellos. Esto es especialmente relevante
+porque la CASEN ofrece numerosas variables de ingreso (por ejemplo, el
+ingreso autónomo, el ingreso total o el ingreso del hogar con y sin
+corrección, que en la base aparecen como \texttt{yautcorh},
+\texttt{ytotcor} o \texttt{ytotcorh}, entre otras) y la presentación no
+explica por qué se elige una y no otra. Lo mismo ocurre con la
+transformación logarítmica del salario (\texttt{log\_salario}): si bien
+es una práctica habitual para variables de ingreso, no se discuten sus
+implicancias. Además, la formulación del problema transita entre los
+conceptos de ingresos de los hogares, ingresos laborales, salario y
+poder adquisitivo sin distinguirlos.
+
+Sugerencia: profundizar en la operacionalización, justificando qué
+variable de ingreso de la CASEN se usa en cada análisis y por qué esa y
+no otra, así como por qué se transforma en logaritmo; y fijar una
+especificación principal coherente con la unidad de la pregunta.
+
+\subsection{Análisis}\label{anuxe1lisis}
+
+El modelo no controla por horas trabajadas, por lo que parte de la
+brecha de género puede reflejar diferencias de jornada; la propia
+presentación reconoce esta limitación en el análisis bivariado. Además,
+se estima solo sobre personas con salario, sin considerar la selección
+en la participación laboral femenina (Blau y Kahn, 2017).
+
+Sugerencia: controlar por horas trabajadas y discutir explícitamente el
+sesgo de selección.
+
+\subsection{Interpretación}\label{interpretaciuxf3n}
+
+Las conclusiones pasan de brechas salariales individuales a afirmaciones
+sobre el poder adquisitivo de los hogares, aunque el poder adquisitivo
+depende también de los demás ingresos del hogar, de su composición y de
+los precios que enfrenta.
+
+Sugerencia: limitar las conclusiones del modelo a la brecha salarial
+entre personas y dejar las afirmaciones sobre poder adquisitivo para
+cuando se analice el ingreso de todo el hogar.
+
+\section{Comentarios menores}\label{comentarios-menores}
+
+Redacción. Conviene unificar el vocabulario conceptual (véase la sección
+3.3) y alinear el título de la presentación («Ingresos y gastos») con el
+del proyecto («ingresos y costo de vida»).
+
+Hipótesis. Convendría indicar ya al plantear las hipótesis qué prueba o
+variable contrasta cada una: la prueba de diferencia de medias para H1a,
+el coeficiente de mujer para H1b y los de educación, edad y edad² para
+H2. Hoy esa correspondencia solo se reconstruye en la sección de
+resultados.
+
+Tablas y gráficos. Algunas tablas, como las de sexo y pobreza, presentan
+juntos el número de casos de la muestra sin ponderar y el porcentaje de
+la población estimado con el factor de expansión. Esto genera dudas
+sobre cómo leerlas, porque puede parecer que los porcentajes se calculan
+a partir de esos casos. La diferencia de medias aparece como
+«-162.962.7», con separadores mal formateados. Los descriptivos de edad
+incluyen a toda la población (de 0 a 107 años), lo que hace sospechar
+que no corresponden a la población ocupada que se analiza
+posteriormente. La lámina de cobertura ilustra un «hogar promedio de 4
+personas» cuando el promedio estimado es de 3,6.
+
+Referencias. La bibliografía no cita las bases de datos utilizadas
+(CASEN 2024 y EPF) ni sus manuales o documentos metodológicos.
+
+Presentación. En cuanto a la presentación oral, el expositor tuvo un
+buen volumen de voz, una gesticulación adecuada y una buena postura
+escénica; además, mostró apertura a recibir comentarios y disposición al
+diálogo.
+
+\section{Integración de la
+discusión}\label{integraciuxf3n-de-la-discusiuxf3n}
+
+Comentarios de la audiencia. Las primeras observaciones se concentraron
+en la metodología: la armonización y comparabilidad de las encuestas en
+la proyección internacional y el método con que se realizaría esta
+eventual comparación. También se señaló que las hipótesis no contaban
+aún con una justificación teórica suficiente, lo que coincide con los
+comentarios 3.1 y 3.2 de este informe. Agregaría que el problema de
+comparabilidad no es solo internacional: podría aparecer incluso dentro
+de Chile al cruzar la CASEN y la EPF.
+
+Otros comentarios se refirieron a la factibilidad de la propuesta en el
+contexto del seminario de grado; se consideró muy ambiciosa la
+comparación internacional. Además, surgió una reflexión sobre la
+relevancia y pertinencia sociológica del proyecto (¿qué hace sociológica
+una investigación sobre ingresos y costo de vida?) y sobre las
+implicancias de que el profesor guía sea economista.
+
+El expositor asumió las debilidades señaladas. En lo metodológico, sus
+respuestas mostraron un interés genuino por el tema y reconoció que una
+parte importante del trabajo por venir consiste en delimitar. Sobre la
+pertinencia sociológica no ofreció una conclusión en el momento, aunque
+compartió reflexiones sobre la relación entre economía y sociología, así
+como sobre sus similitudes y diferencias tanto en el plano teórico como
+en el empírico y metodológico.
+
+Con respecto a lo último y a modo de consideración propia, creo que la
+pregunta por la pertinencia sociológica es la más importante de la
+discusión. Lo sociológico quizá no reside en la variable dependiente (el
+ingreso) sino en las preguntas que pueden plantearse a partir de ella:
+cómo se distribuyen los recursos según posiciones sociales como la
+clase, el género o el tipo de hogar; qué papel cumple el hogar como
+unidad de reproducción social; y qué significados y prácticas se asocian
+al dinero y al consumo (Zelizer, 1994). Dicho de forma simple: mientras
+una pregunta económica podría ser cuánto gana una persona según lo que
+estudió, una pregunta sociológica sería a quién le alcanza para vivir y
+a quién no. La apuesta sociológica es que esto último tiene
+determinantes estructurales o de clase; con la misma CASEN, por ejemplo,
+podría compararse la cobertura de la canasta según la clase social
+construida a partir de la ocupación o según el tipo de hogar. A modo de
+conjetura propia, esta mirada podría dialogar bien con la pregunta
+general del proyecto («¿cómo se distribuye el poder adquisitivo en
+Chile, Brasil y Argentina durante el decenio 2015--2025?»). La propia
+literatura del proyecto sobre el valor de la fuerza de trabajo y la
+pobreza de tiempo ofrece ese anclaje, aunque las hipótesis actuales,
+formuladas desde la teoría del capital humano, todavía no lo recogen. Es
+posible que el modelo salarial cumpla, como señala la propia
+presentación, una función de calibración metodológica en esta primera
+fase; aun así, convendría explicitar cómo se articula con el marco
+sociológico del proyecto.
+
+Contar con un profesor guía economista no es un problema en sí mismo;
+por el contrario, puede fortalecer la rigurosidad del trabajo, en tanto
+supone un excelente apoyo y guía para trabajar con datos como los de la
+CASEN y su complejidad: muchas variables y tipos de ingresos, y bases de
+datos complementarias. Sin embargo, podría suponer el desafío de volver
+constantemente a la reflexión sobre qué hace sociológica la
+investigación.
+
+\section{Recomendaciones}\label{recomendaciones}
+
+Prioridad alta, antes de seguir con el análisis:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Acotar la tesis al caso chileno y dejar la comparación regional como
+  proyección.
+\item
+  Explicitar el aporte sociológico en el planteamiento del problema y
+  formular hipótesis sobre la capacidad de los hogares para cubrir el
+  costo de vida, derivadas del marco teórico.
+\item
+  Profundizar en la operacionalización del ingreso: justificar la
+  variable elegida entre las disponibles en la CASEN y la transformación
+  logarítmica, y fijar una especificación principal coherente con la
+  unidad de la pregunta.
+\end{enumerate}
+
+Prioridad media, durante el análisis:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Recalcular el indicador de cobertura con unidades coherentes y con el
+  valor oficial de la canasta para el mismo período y territorio.
+\item
+  Ajustar el modelo salarial: incorporar horas trabajadas y discutir la
+  selección.
+\end{enumerate}
+
+Prioridad baja, en la edición final:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  Atender los comentarios menores sobre tablas y referencias.
+\item
+  Si se retoma la comparación internacional, documentar la armonización
+  y evaluar el uso de bases ya armonizadas.
+\end{enumerate}
+
+\section{Reflexión sobre la contribución a la
+discusión}\label{reflexiuxf3n-sobre-la-contribuciuxf3n-a-la-discusiuxf3n}
+
+La instancia del seminario de investigación ha sido una actividad muy
+formativa; exponer siempre es valioso en tanto supone rendir cuenta del
+trabajo propio y de las decisiones e ideas con que cada investigador
+enfrenta su objeto de estudio.
+
+Para mí, el principal desafío del seminario fue adoptar una postura
+crítica frente a los trabajos de otros. Las investigaciones abordan
+temas muy variados, que no siempre se conocen; adoptar esa postura
+implica atender con cuidado, conectar con lecturas previas y elaborar a
+partir de ello un aporte constructivo. Es decir, pasar del rol de
+receptor de información al de participante activo, algo que a mí me
+resulta particularmente difícil.
+
+En lo personal, noté que mis intervenciones se centraron por lo general
+en los aspectos metodológicos: qué prácticas recomienda o desaconseja la
+literatura y qué problemas o implicancias podría traer la metodología
+escogida. Si bien estos comentarios pueden aportar a la robustez de las
+conclusiones, muchas veces se alejan de lo sustantivo de la disciplina.
+
+Aun así, la instancia invita a hacer la reflexión: ¿qué comentarios
+hacen los demás?, ¿en qué se fijan?, ¿qué les parece relevante?, ¿qué es
+lo más sustantivo? Aunque siento que en esos aspectos no logré aportar
+mucho a la discusión, son preguntas que me interesan genuinamente. Y la
+misma discusión funciona como una especie de triangulación que va
+respondiéndolas. Ver qué les parece importante a otros sociólogos o a
+personas con intereses distintos, y poder observar de cerca su trabajo,
+es justamente lo que hizo de esta una instancia tan formativa.
+
+\section*{Referencias}\label{referencias}
+\addcontentsline{toc}{section}{Referencias}
+
+\begingroup\setlength{\leftskip}{2em}\setlength{\parindent}{-2em}
+
+Barriga, F., Durán S., G., Sáez, B., y Sato, A. (2025). \emph{Mujeres y
+pobreza de tiempo: Panorama actual del trabajo de las mujeres en Chile,
+usando la Encuesta Nacional de Uso del Tiempo (ENUT 2023)}. Estudios de
+la Fundación SOL, 27.
+
+Blau, F. D., y Kahn, L. M. (2017). The gender wage gap: Extent, trends,
+and explanations. \emph{Journal of Economic Literature, 55}(3),
+789--865.
+
+CEDLAS. (2025). \emph{Guía metodológica SEDLAC: Base de datos
+socioeconómicos para América Latina y el Caribe (CEDLAS y Banco
+Mundial)}. Universidad Nacional de La Plata.
+
+Durán S., G., y Kremerman, M. (2024). \emph{Los verdaderos sueldos de
+Chile: Panorama actual del valor de la fuerza de trabajo usando la
+Encuesta Suplementaria de Ingresos ESI (2023)}. Estudios de la Fundación
+SOL.
+
+Instituto Nacional de Estadísticas. (2024). \emph{Informe de principales
+resultados IX Encuesta de Presupuestos Familiares EPF 2021-2022}. INE.
+
+Ministerio de Desarrollo Social y Familia. (2026). \emph{Documento
+metodológico del proceso estadístico Casen 2024}. División Observatorio
+Social.
+
+Patrinos, H. A. (2016). Estimating the return to schooling using the
+Mincer equation. \emph{IZA World of Labor}, 278.
+https://doi.org/10.15185/izawol.278
+
+Zelizer, V. A. (1994). \emph{The social meaning of money}. Basic Books.
+
+\endgroup
+
+
+
+
+\end{document}

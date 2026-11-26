@@ -1,0 +1,80 @@
+---
+title: "Ingresos y costo de vida en América del Sur"
+subtitle: "Informe de revisión crítica"
+author: "Nicolás Outerbridge"
+lang: es
+format:
+  pdf:
+    pdf-engine: xelatex
+    documentclass: article
+    papersize: letter
+    fontsize: 12pt
+    linestretch: 1.5
+    geometry:
+      - top=2.5cm
+      - bottom=2.5cm
+      - left=2.5cm
+      - right=2.5cm
+    number-sections: true
+    colorlinks: true
+    linkcolor: azul
+    urlcolor: azul
+    keep-tex: true
+    include-in-header:
+      text: |
+        \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+        \usepackage{graphicx}
+        \usepackage{indentfirst}
+        \usepackage{xcolor}
+        \definecolor{azul}{HTML}{000000}
+        \definecolor{gris}{HTML}{000000}
+        \usepackage[nobottomtitles*]{titlesec}
+        \renewcommand{\bottomtitlespace}{0.15\textheight}
+        \titleformat*{\section}{\large\bfseries\color{azul}}
+        \titleformat*{\subsection}{\normalsize\bfseries\color{azul}}
+        \usepackage{fancyhdr}
+        \pagestyle{fancy}
+        \fancyhf{}
+        \fancyhead[L]{\small\color{gris}Revisión crítica — Ingresos y costo de vida}
+        \fancyfoot[C]{\small\thepage}
+        \renewcommand{\headrulewidth}{0.4pt}
+        \setlength{\parskip}{0.4em}
+        \setlength{\parindent}{0pt}
+        \renewcommand{\maketitle}{}
+---
+
+```{=latex}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \singlespacing
+  \centering
+  \vspace*{1.5cm}
+
+  \includegraphics[width=6cm]{images/logo-uchile.png}
+
+  \vspace{2.5cm}
+
+  {\small\color{gris}\MakeUppercase{Informe de revisión crítica}\par}
+  \vspace{0.8cm}
+
+  {\bfseries\huge\color{azul} Ingresos y costo de vida\\[0.2cm] en América del Sur\par}
+  \vspace{0.8cm}
+
+  {\large\itshape\color{gris} Comentarios a la presentación de avance de tesis\\ de Vicente Rojas Murúa\par}
+
+  \vspace{1.2cm}
+  {\color{azul}\rule{2.5cm}{1.5pt}}
+  \vspace{1.2cm}
+
+  {\bfseries Nicolás Outerbridge\par}
+  \vspace{0.3cm}
+  Seminario de investigación avanzada en desigualdad y ciudadanía\par
+  Docente: J. C. Castillo, Ph.D.\par
+  Facultad de Ciencias Sociales, Universidad de Chile\par
+
+  \vfill
+  Santiago de Chile, noviembre de 2026
+\end{titlepage}
+```
+
+{{< include _cuerpo.qmd >}}

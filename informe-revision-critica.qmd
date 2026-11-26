@@ -1,0 +1,31 @@
+---
+pagetitle: "Revisión crítica — Ingresos y costo de vida en América del Sur"
+author-meta: "Nicolás Outerbridge"
+date-meta: "2026-11-08"
+lang: es
+format:
+  html:
+    embed-resources: true
+    css: estilos.css
+    number-sections: true
+    toc: false
+    smooth-scroll: true
+---
+
+::: {.portada}
+
+![](images/logo-uchile.png){.portada-logo fig-alt="Logo de la Universidad de Chile"}
+
+[Informe de revisión crítica]{.portada-tipo}
+
+[Ingresos y costo de vida en América del Sur]{.portada-titulo}
+
+[Comentarios a la presentación de avance de tesis de Vicente Rojas Murúa]{.portada-subtitulo}
+
+[]{.portada-linea}
+
+[**Nicolás Outerbridge**<br>Seminario de investigación avanzada en desigualdad y ciudadanía<br>Docente: J. C. Castillo, Ph.D.<br>Facultad de Ciencias Sociales, Universidad de Chile<br>Santiago de Chile, noviembre de 2026]{.portada-meta}
+
+:::
+
+{{< include _cuerpo.qmd >}}
